@@ -1,0 +1,112 @@
+{
+  "systems": [
+    {
+      "name": "Customer Portal",
+      "type": "application",
+      "team": "Digital Experience",
+      "tags": ["customer", "portal", "ui", "self-service", "account", "profile", "login", "invoice", "search"],
+      "apis": ["Customer API", "Identity API"],
+      "databases": ["Customer DB"],
+      "depends_on": ["Identity Service", "Customer API"]
+    },
+    {
+      "name": "Customer API",
+      "type": "api",
+      "team": "Customer Platform",
+      "tags": ["customer", "api", "profile", "account", "contract"],
+      "apis": [],
+      "databases": ["Customer DB"],
+      "depends_on": ["Customer DB", "Event Bus"]
+    },
+    {
+      "name": "Identity Service",
+      "type": "application",
+      "team": "Security Engineering",
+      "tags": ["identity", "auth", "login", "sso", "mfa", "access", "authentication", "authorization"],
+      "apis": ["Identity API"],
+      "databases": ["Identity DB"],
+      "depends_on": ["Identity DB"]
+    },
+    {
+      "name": "Billing Platform",
+      "type": "application",
+      "team": "Revenue Systems",
+      "tags": ["billing", "payment", "invoice", "charge", "refund", "subscription", "pricing", "ledger"],
+      "apis": ["Billing API", "Payment Gateway API"],
+      "databases": ["Ledger DB"],
+      "depends_on": ["Payment Gateway", "Ledger DB", "Event Bus"]
+    },
+    {
+      "name": "Payment Gateway",
+      "type": "application",
+      "team": "Revenue Systems",
+      "tags": ["payment", "card", "gateway", "psp", "transaction", "checkout"],
+      "apis": ["Payment Gateway API"],
+      "databases": [],
+      "depends_on": ["External PSP"]
+    },
+    {
+      "name": "Order Management System",
+      "type": "application",
+      "team": "Commerce Engineering",
+      "tags": ["order", "fulfillment", "inventory", "shipment", "catalog", "checkout"],
+      "apis": ["Order API"],
+      "databases": ["Order DB"],
+      "depends_on": ["Inventory Service", "Event Bus", "Order DB"]
+    },
+    {
+      "name": "Inventory Service",
+      "type": "application",
+      "team": "Commerce Engineering",
+      "tags": ["inventory", "stock", "warehouse", "sku"],
+      "apis": ["Inventory API"],
+      "databases": ["Inventory DB"],
+      "depends_on": ["Inventory DB"]
+    },
+    {
+      "name": "Notification Service",
+      "type": "application",
+      "team": "Platform Services",
+      "tags": ["notification", "email", "sms", "push", "alert", "communication"],
+      "apis": ["Notification API"],
+      "databases": [],
+      "depends_on": ["Event Bus"]
+    },
+    {
+      "name": "Enterprise Data Warehouse",
+      "type": "database",
+      "team": "Data Engineering",
+      "tags": ["data", "warehouse", "report", "reporting", "analytics", "bi", "dashboard", "etl", "lineage"],
+      "apis": ["Analytics API"],
+      "databases": [],
+      "depends_on": ["ETL Orchestrator", "Event Bus"]
+    },
+    {
+      "name": "ETL Orchestrator",
+      "type": "application",
+      "team": "Data Engineering",
+      "tags": ["etl", "pipeline", "batch", "ingestion", "data"],
+      "apis": [],
+      "databases": ["Enterprise Data Warehouse"],
+      "depends_on": ["Event Bus"]
+    },
+    {
+      "name": "Event Bus",
+      "type": "middleware",
+      "team": "Platform Services",
+      "tags": ["event", "kafka", "stream", "integration", "message"],
+      "apis": [],
+      "databases": [],
+      "depends_on": []
+    },
+    {
+      "name": "Mobile App",
+      "type": "application",
+      "team": "Digital Experience",
+      "tags": ["mobile", "app", "ios", "android", "push"],
+      "apis": [],
+      "databases": [],
+      "depends_on": ["Customer API", "Identity Service", "Notification Service"]
+    }
+  ]
+}

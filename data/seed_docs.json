@@ -1,0 +1,50 @@
+[
+  {
+    "id": "doc-001",
+    "source": "confluence",
+    "title": "Customer Platform Architecture Overview",
+    "content": "The Customer Portal is a React application backed by the Customer API. All customer profile, account, and invoice search operations flow through the Customer API which owns the Customer DB. Authentication is delegated to the Identity Service via OIDC. Any change to customer-facing workflows requires a contract review with the Customer Platform team."
+  },
+  {
+    "id": "doc-002",
+    "source": "confluence",
+    "title": "Billing Platform Solution Design",
+    "content": "The Billing Platform processes invoices, payments, refunds, and subscription charges. It publishes ledger events to the Event Bus and settles card payments through the Payment Gateway. Changes to billing workflows must preserve double-entry consistency in the Ledger DB and pass reconciliation checks before release."
+  },
+  {
+    "id": "doc-003",
+    "source": "confluence",
+    "title": "Identity and Access Management Standards",
+    "content": "All applications must authenticate through the Identity Service using OIDC with PKCE. New scopes and roles require a security review. MFA is mandatory for privileged operations. Access tokens are limited to 15 minutes and audit logging is required for all authorization decisions."
+  },
+  {
+    "id": "doc-004",
+    "source": "sharepoint",
+    "title": "Enterprise API Integration Standards",
+    "content": "API changes require semantic versioning, consumer notification at least two sprints before a breaking change, contract tests in the CI pipeline, and updated OpenAPI specifications. Deprecated endpoints must be supported for a minimum of two release cycles."
+  },
+  {
+    "id": "doc-005",
+    "source": "sharepoint",
+    "title": "Data Warehouse Ingestion Runbook",
+    "content": "The ETL Orchestrator loads operational data into the Enterprise Data Warehouse nightly. Schema changes in source systems must be registered in the data catalog and a lineage impact assessment must be completed. Reporting and analytics dashboards consume warehouse marts through the Analytics API."
+  },
+  {
+    "id": "doc-006",
+    "source": "confluence",
+    "title": "Order Management Integration Guide",
+    "content": "The Order Management System orchestrates checkout, fulfillment, and shipment events. It reserves stock through the Inventory Service and emits order lifecycle events on the Event Bus. Downstream consumers include Billing, Notification Service, and the Data Warehouse."
+  },
+  {
+    "id": "doc-007",
+    "source": "sharepoint",
+    "title": "Enterprise Release and Change Management Policy",
+    "content": "Changes impacting more than two production systems require an integrated release plan, a named release manager, rollback procedures, and a change advisory board approval. High risk changes need a production readiness review including capacity, monitoring, and on-call coverage."
+  },
+  {
+    "id": "doc-008",
+    "source": "confluence",
+    "title": "Notification Service Usage Guidelines",
+    "content": "Email, SMS, and push notifications are sent exclusively through the Notification Service. Teams must register templates and delivery policies. Rate limits apply per channel and PII must never be embedded in notification payloads."
+  }
+]

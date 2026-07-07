@@ -9,7 +9,72 @@ services:
       - postgres
       - qdrant
       - neo4j
+      - jira-mcp
+      - confluence-mcp
+      - sharepoint-mcp
+      - neo4j-mcp
+      - sql-mcp
 
+  # ---------------------------------------------------------------- MCP servers
+  jira-mcp:
+    build: .
+    command: python -m mcp_servers.jira_server
+    environment:
+      MCP_PORT: "8101"
+    ports:
+      - "8101:8101"
+
+  confluence-mcp:
+    build: .
+    command: python -m mcp_servers.docs_server
+    environment:
+      MCP_PORT: "8102"
+      SOURCE: confluence
+      VECTOR_STORE_URL: http://qdrant:6333
+      VECTOR_COLLECTION: confluence-docs
+    depends_on:
+      - qdrant
+    ports:
+      - "8102:8102"
+
+  sharepoint-mcp:
+    build: .
+    command: python -m mcp_servers.docs_server
+    environment:
+      MCP_PORT: "8103"
+      SOURCE: sharepoint
+      VECTOR_STORE_URL: http://qdrant:6333
+      VECTOR_COLLECTION: sharepoint-docs
+    depends_on:
+      - qdrant
+    ports:
+      - "8103:8103"
+
+  neo4j-mcp:
+    build: .
+    command: python -m mcp_servers.graph_server
+    environment:
+      MCP_PORT: "8104"
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+    depends_on:
+      - neo4j
+    ports:
+      - "8104:8104"
+
+  sql-mcp:
+    build: .
+    command: python -m mcp_servers.sql_server
+    environment:
+      MCP_PORT: "8105"
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/change_impact
+    depends_on:
+      - postgres
+    ports:
+      - "8105:8105"
+
+  # ---------------------------------------------------------------- Infrastructure
   postgres:
     image: postgres:16-alpine
     environment:
@@ -42,4 +107,3 @@ volumes:
   postgres_data:
   qdrant_data:
   neo4j_data:
-

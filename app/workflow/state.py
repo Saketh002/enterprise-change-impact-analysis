@@ -1,6 +1,14 @@
 from typing import Annotated, TypedDict
 
-from app.schemas import DeliveryTask, Estimate, Evidence, ImpactedSystem, Requirement, Risk, TicketResult
+from app.schemas import (
+    DeliveryTask,
+    Estimate,
+    Evidence,
+    ImpactedSystem,
+    Requirement,
+    Risk,
+    TicketResult,
+)
 
 
 def append_list(left: list, right: list | None) -> list:
@@ -13,6 +21,9 @@ class DeliveryState(TypedDict, total=False):
     description: str
     priority: str
     next_agent: str
+    # Reducer-backed lists: parallel branches (documentation ∥ impact,
+    # risk ∥ estimation) merge safely via append semantics.
+    completed_phases: Annotated[list[str], append_list]
     errors: Annotated[list[str], append_list]
     requirements: Annotated[list[Requirement], append_list]
     assumptions: Annotated[list[str], append_list]
@@ -23,4 +34,3 @@ class DeliveryState(TypedDict, total=False):
     estimates: Annotated[list[Estimate], append_list]
     risks: Annotated[list[Risk], append_list]
     tickets: Annotated[list[TicketResult], append_list]
-
